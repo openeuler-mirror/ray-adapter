@@ -20,9 +20,10 @@ __all__ = [
     "cluster_resources", "get", "finalize", "ExistenceOpt",
     "WriteMode", "CacheType", "SetParam", "MSetParam", "CreateParam",
     "AlarmSeverity", "AlarmInfo", "ConsistencyType", "GetParams", "GetParam", "put",
-    "get_runtime_context"
+    "get_runtime_context", "ObjectRef"
 ]
 
+from yr.object_ref import ObjectRef
 from ray_adapter.worker import (
     _make_remote, remote, get_actor, nodes, available_resources, cluster_resources, get,
     is_initialized, shutdown, available_resources_per_node, method, kill, init, wait
