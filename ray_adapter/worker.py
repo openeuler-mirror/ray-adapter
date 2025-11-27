@@ -666,7 +666,7 @@ def cancel(ray_waitable: Union[ObjectRef, List[ObjectRef]],
            *,
            force: bool = False,
            recursive: bool = True) -> None:
-    """
+        """
         Cancel one or more tasks.
 
         This API is inspired by Ray but simplified to match YuanRong's capabilities.
