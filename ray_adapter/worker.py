@@ -623,7 +623,7 @@ def init(
 def wait(
     ray_waitables: Union[ObjectRef, List[ObjectRef]],
     wait_num: int = 1,
-    timeout: Optional[int] = None,
+    timeout: Optional[float] = None,
     fetch_local: bool = True,
 ) -> Tuple[List[ObjectRef], List[ObjectRef]]:
     """
@@ -647,7 +647,8 @@ def wait(
         Tuple[List[ObjectRef], List[ObjectRef]]: A tuple containing the list of ready object references
             and the list of unready object references.
     """
-
+    if isinstance(timeout, float):
+        timeout = int(timeout)
     ready_ref, unready_ref = yr.apis.wait(ray_waitables, wait_num, timeout)
     return ready_ref, unready_ref
 
@@ -659,3 +660,24 @@ def get_gpu_ids() -> List[int]:
     if os.getenv("GPU-DEVICE-IDS"):
         return list(map(int, os.getenv("GPU-DEVICE-IDS").split(",")))
     return []
+
+
+def cancel(ray_waitable: Union[ObjectRef, List[ObjectRef]],
+           *,
+           force: bool = False,
+           recursive: bool = True) -> None:
+    """
+        Cancel one or more tasks.
+
+        This API is inspired by Ray but simplified to match YuanRong's capabilities.
+
+        Args:
+            ray_waitable: A single ObjectRef or a list of ObjectRefs to cancel.
+            force: Whether to forcefully terminate the task(s).
+            recursive: Whether to cancel child tasks recursively.
+        """
+    yr.cancel(
+        obj_refs=ray_waitable,
+        allow_force=force,
+        allow_recursive=recursive
+    )
