@@ -59,11 +59,12 @@ def build_pg_dict(rg_info: RgInfo):
 
 def parse_pg_info_to_dict(rg_unit: ResourceGroupUnit):
     """parse pg info to dict"""
-    if len(rg_unit.resourceGroups) == 1:
-        return build_pg_dict(next(iter(rg_unit.resourceGroups.values())))
     result = {}
     for key, value in rg_unit.resourceGroups.items():
         result[key] = build_pg_dict(value)
+
+    if len(rg_unit.resourceGroups) == 1:
+        return next(iter(result.values()))
     return result
 
 
