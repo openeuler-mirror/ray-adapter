@@ -81,6 +81,8 @@ def build_yr_scheduling_options(actor_opts, *args, **kwargs) -> InvokeOptions:
         opts.concurrency = sum(valid_values) + 1
     else:
         opts.concurrency = 1
+    if opts.concurrency is not None and opts.concurrency > 1:
+        opts.need_order = False
     custom_resources = kwargs.get("resources", {})
     for k, v in custom_resources.items():
         if v is None:
